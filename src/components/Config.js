@@ -126,11 +126,14 @@ export async function renderConfig() {
         <div class="card-body">
           <div style="display:grid;gap:var(--space-3);">
             <div style="padding:var(--space-3);background:var(--brand-bg);border-radius:var(--radius-md);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-2);">
-              <div><strong>Google Drive</strong> <small id="drive-account"></small><br><small style="color:var(--brand-graphite-light)">Sincroniza na pasta privada de dados do aplicativo.</small></div>
-              <div style="display:flex;gap:var(--space-2);">
+              <div>
+                <strong>Google Drive</strong> <small id="drive-account" role="status"></small>
+                <p class="drive-setup" id="drive-setup" hidden>Configure o Client ID OAuth no Google Cloud para habilitar a conexão. <a href="https://github.com/torahz/mj-orcamentos-pwa#conectar-google-drive" target="_blank" rel="noopener">Ver instruções</a></p>
+              </div>
+              <div class="drive-actions" id="drive-actions">
                 <button type="button" class="btn btn-primary" id="btn-connect-gdrive">Conectar Google Drive</button>
-                <button type="button" id="btn-sync-now" class="btn btn-primary" ${isLoggedIn() ? '' : 'disabled'}>🔄 Sincronizar Agora</button>
-                <button type="button" id="btn-logout-gdrive" class="btn btn-outline" ${isLoggedIn() ? '' : 'disabled'}>🚪 Desconectar</button>
+                <button type="button" id="btn-sync-now" class="btn btn-primary">Sincronizar agora</button>
+                <button type="button" id="btn-logout-gdrive" class="btn btn-outline">Desconectar</button>
               </div>
             </div>
             <div style="padding:var(--space-3);background:var(--brand-bg);border-radius:var(--radius-md);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:var(--space-2);">
@@ -167,12 +170,15 @@ export async function renderConfig() {
 
   const connect = view.querySelector('#btn-connect-gdrive');
   function updateDriveButtons() {
+    const configured = isGoogleConfigured();
     const connected = isLoggedIn();
+    view.querySelector('#drive-actions').hidden = !configured;
+    view.querySelector('#drive-setup').hidden = configured;
     connect.hidden = connected;
-    connect.disabled = !isGoogleConfigured();
-    view.querySelector('#btn-sync-now').disabled = !connected;
-    view.querySelector('#btn-logout-gdrive').disabled = !connected;
-    view.querySelector('#drive-account').textContent = connected ? getGoogleEmail() : isGoogleConfigured() ? 'Desconectado' : 'OAuth ainda não configurado';
+    connect.disabled = !configured;
+    view.querySelector('#btn-sync-now').hidden = !connected;
+    view.querySelector('#btn-logout-gdrive').hidden = !connected;
+    view.querySelector('#drive-account').textContent = connected ? getGoogleEmail() || 'Conectado' : configured ? 'Desconectado' : 'OAuth ainda não configurado';
   }
   updateDriveButtons();
   connect.onclick = async () => {

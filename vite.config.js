@@ -37,7 +37,7 @@ export default defineConfig({
         shortcuts: [{ name: 'Novo orçamento', url: './#/orcamento/novo', icons: [{ src: 'icons/icon-192.png', sizes: '192x192' }] }],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,json}', 'icons/icon-*.png', 'icons/apple-touch-icon.png'],
+        globPatterns: ['**/*.{js,css,html,svg,json}', 'assets/*.png', 'icons/icon-*.png', 'icons/apple-touch-icon.png'],
         cleanupOutdatedCaches: true,
         runtimeCaching: [{
           urlPattern: /^https:\/\/viacep\.com\.br\/ws\/\d{8}\/json\/$/,

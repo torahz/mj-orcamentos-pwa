@@ -14,7 +14,13 @@ const routes = new Map([
   ['/orcamento/editar', params => renderOrcamentoForm(params.get('uuid'))],
   ['/orcamento/ver', async params => {
     await renderOrcamentoView(params.get('uuid'));
-    if (params.has('imprimir') && document.querySelector('#view-orcamento-view')) window.print();
+    if (params.has('imprimir')) {
+      const logo = document.querySelector('.document-company img');
+      if (logo) {
+        await logo.decode().catch(() => {});
+        window.print();
+      }
+    }
   }],
   ['/parcelas', params => renderParcelas(params.get('uuid'))],
 ]);

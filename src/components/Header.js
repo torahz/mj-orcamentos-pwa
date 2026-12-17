@@ -3,12 +3,13 @@ import { navigate } from '../router.js';
 import { getGoogleEmail, isLoggedIn, logout } from '../auth.js';
 import { forceSync, getLastSyncAt, hasSyncError, isSyncing } from '../sync.js';
 import { openModal, closeModal, confirmDialog } from './Modal.js';
+import logo from '../assets/logo-mj-servicos.png';
 
 export function renderHeader(title = 'MJ Serviços', actions = []) {
   document.querySelector('.app-header')?.remove();
   const header = el('header', { class: 'app-header no-print' },
     el('a', { href: '#/dashboard', class: 'app-header-logo', 'aria-label': 'Início' },
-      el('img', { src: import.meta.env.BASE_URL + 'icons/logo-mj.svg', alt: '', width: 36, height: 36 })),
+      el('img', { src: logo, alt: '', width: 44, height: 44 })),
     el('h1', { class: 'app-header-title', title }, title),
     el('div', { class: 'app-header-actions' },
       el('div', { id: 'sync-badge', role: 'status', class: 'sync-status' }), ...actions,

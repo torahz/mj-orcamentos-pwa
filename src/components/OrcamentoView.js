@@ -6,6 +6,7 @@ import { navigate } from '../router.js';
 import { getOrcamento, getCliente, getConfig, saveOrcamento } from '../db.js';
 import { showToast } from '../utils/toast.js';
 import { openModal, confirmDialog } from './Modal.js';
+import logo from '../assets/logo-mj-servicos.png';
 
 export async function renderOrcamentoView(uuid) {
   const root = document.getElementById('app-root');
@@ -75,11 +76,9 @@ function buildPrintHTML(o, c, cfg) {
   const enderecoEmp = [emp.endereco?.logradouro, emp.endereco?.numero, emp.endereco?.bairro, cidadeEmp, emp.endereco?.cep].filter(Boolean).join(', ');
 
   return `
-    <!-- CABEÇALHO FIXO PARA PRINT -->
-    <header id="header-print" class="no-print" style="display:none;">
-      <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--brand-graphite);padding-bottom:10px;margin-bottom:15px;">
-        <div style="display:flex;align-items:center;gap:12px;">
-          <img src="${import.meta.env.BASE_URL}icons/logo-mj.svg" width="60" height="60" alt="">
+    <header class="document-heading">
+        <div class="document-company">
+          <img src="${logo}" width="78" height="78" alt="MJ Serviços">
           <div>
             <h1 style="margin:0;font-size:1.5rem;color:var(--brand-graphite)">${escapeHTML(emp.nomeFantasia || 'MJ Serviços')}</h1>
             <small style="color:#666">${escapeHTML(emp.razaoSocial || '')} | CNPJ: ${escapeHTML(emp.cnpj || '')}</small><br>
@@ -87,11 +86,10 @@ function buildPrintHTML(o, c, cfg) {
             <small style="color:#666">Tel: ${escapeHTML(emp.telefone || '')} | ${escapeHTML(emp.email || '')}</small>
           </div>
         </div>
-        <div style="text-align:right;">
-          <div style="font-size:1.5rem;font-weight:700;color:var(--brand-gold);text-transform:uppercase">${o.tipo === 'contrato' ? 'Contrato' : 'Orçamento'} Nº ${escapeHTML(o.numero)}</div>
+        <div class="document-reference">
+          <div class="document-number">${o.tipo === 'contrato' ? 'Contrato' : 'Orçamento'} Nº ${escapeHTML(o.numero)}</div>
           <div style="font-size:0.85rem;color:#666;margin-top:4px">Data: ${escapeHTML(formatDateBR(o.data))} | Validade: ${escapeHTML(formatDateBR(o.validade))}</div>
         </div>
-      </div>
     </header>
 
     <!-- RODAPÉ FIXO PARA PRINT -->
