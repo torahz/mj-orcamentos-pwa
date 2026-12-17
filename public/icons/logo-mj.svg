@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title">
+  <title id="title">MJ Serviços</title>
+  <rect x="8" y="8" width="496" height="496" rx="116" fill="#24272a"/>
+  <rect x="27" y="27" width="458" height="458" rx="98" fill="none" stroke="#43403a" stroke-width="3"/>
+  <path fill="none" stroke="#e2aa48" stroke-width="27" stroke-linecap="round" stroke-linejoin="round" d="M133 312V197l64 79 64-79v115m112-116v77c0 27-17 42-41 42-15 0-27-6-35-18"/>
+  <path stroke="#a66f28" stroke-width="6" stroke-linecap="round" d="M217 365h78"/>
+</svg>
